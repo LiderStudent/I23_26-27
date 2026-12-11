@@ -1,0 +1,25 @@
+# Файлы решений (с приставкой .s)
+*.s
+*.s.*
+
+# Кэш и скомпилированные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+.env/
+
+# Настройки редакторов и IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db
+desktop.ini
