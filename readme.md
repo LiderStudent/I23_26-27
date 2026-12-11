@@ -16,6 +16,8 @@
 
 ### Введение в GUI (модуль `tkinter`)
 * [Tkinter Урок 1](./basics/Tkinter/Tkinter_1.md) - знакомство с созданием графического интерфейса.
+* [Tkinter Урок 2](./basics/Tkinter/Tkinter_2.md) - параметры .pack(), виджет Entry, приложение "Шар предсказаний"
+
 
 ---
 
