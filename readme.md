@@ -18,7 +18,7 @@
 * [Tkinter Урок 1](./basics/Tkinter/Tkinter_1.md) - знакомство с созданием графического интерфейса.
 * [Tkinter Урок 2](./basics/Tkinter/Tkinter_2.md) - параметры .pack(), виджет Entry, приложение "Шар предсказаний"
 * [Tkinter Урок 3](./basics/Tkinter/Tkinter_3.md) - получение ввода в Entry, отложенный запуск функций, открытие нового окна, приложение "Ввод пароля"
-* [Tkinter Урок 4](./basics/Tkinter/Tkinter_3.md) - приложение "Мини-калькулятор"
+* [Tkinter Урок 4](./basics/Tkinter/Tkinter_4.md) - приложение "Мини-калькулятор"
 
 ---
 
