@@ -23,6 +23,8 @@ if __name__ == "__main__":
 
 ![](img/auth/1.png)
 
+---
+
 #### Шаг 2. Создание базы данных SQLite и таблицы `users`
 
 Создадим таблицу со столбцами `login` и `password` (а также служебным числовым ключом `id`).
@@ -63,3 +65,51 @@ self.init_db()
 
 > **Проверка:** Запустите программу и посмотрите в папку со скриптом - рядом должен появиться файл `users.db`. 
 
+---
+
+#### Шаг 3. Кнопка «Регистрация»
+
+При нажатии на «Регистрация» программа должна:
+
+1. Проверить, что оба поля не пустые.
+2. Попробовать вставить строку в таблицу командой `INSERT INTO users (login, password) VALUES (?, ?)`.
+3. Если логин уже занят, SQLite из-за ограничения `UNIQUE` выбросит исключение `sqlite3.IntegrityError` — перехватим его и покажем понятное сообщение пользователю.
+
+**Что делаем:**
+
+1. Добавьте метод `register` в класс `AuthApp`:
+```python
+def register(self):
+  """Добавляет нового пользователя в таблицу users."""
+  login = self.entry_login.get().strip()
+  password = self.entry_password.get().strip()
+
+  if not login or not password:
+    messagebox.showwarning("Ошибка", "Заполните логин и пароль!")
+    return
+
+  conn = sqlite3.connect(self.db_name)
+  try:
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO users (login, password) VALUES (?, ?)",
+        (login, password),
+    )
+    conn.commit()
+    messagebox.showinfo(
+        "Успех", f"Пользователь «{login}» зарегистрирован!"
+    )
+    self.entry_password.delete(0, tk.END)
+  except sqlite3.IntegrityError:
+    messagebox.showerror(
+        "Ошибка", "Пользователь с таким логином уже существует!"
+    )
+  finally:
+    conn.close()
+```
+
+2. В `__init__` привяжите метод к кнопке `self.btn_register`, добавив параметр `command=self.register`.
+
+> **Проверка:** Введите логин и пароль и нажмите «Регистрация» — появится окно «Успех». Попробуйте нажать ещё раз с тем же логином — программа должна сообщить, что пользователь уже существует.
+
+---
