@@ -20,7 +20,7 @@
 * [Tkinter Урок 3](./basics/Tkinter/Tkinter_3.md) - получение ввода из `Entry`, отложенный запуск функций, открытие нового окна, приложение "Ввод пароля"
 * [Tkinter Урок 4](./basics/Tkinter/Tkinter_4.md) - приложение "Мини-калькулятор"
 * [Tkinter Урок 5](./basics/Tkinter/Tkinter_5.md) - Вёрстка при помощи `Frame`
-
+* [Tkinter Урок 6](./basics/Tkinter/Tkinter_6.md) - Виджет `Text`. Отправка письма Деду Морозу
 ---
 
 ## 🔵 Продвинутый поток
